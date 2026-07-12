@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>WiFi File Transfer | Peer-to-Peer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      margin: 0;
+      color: #e0f0f5;
+    }
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    h1 {
+      text-align: center;
+      font-weight: 500;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    h1 span {
+      background: #00b4d8;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #030f1a;
+    }
+    .subtitle {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #b0d4e0;
+      font-weight: 400;
+      font-size: 1rem;
+      border-bottom: 1px dashed rgba(255,255,255,0.25);
+      padding-bottom: 1.2rem;
+    }
+    .connection-panel {
+      background: rgba(10, 25, 35, 0.6);
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.5rem 1.8rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .id-section {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .my-id-box {
+      flex: 2;
+      min-width: 200px;
+      background: #02131c;
+      border-radius: 2.5rem;
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #2a6f7f;
+    }
+    .my-id-box label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7fcad0;
+    }
+    #myPeerId {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      color: #f0f9ff;
+      word-break: break-all;
+      margin-left: 0.5rem;
+    }
+    .copy-btn {
+      background: #1e4b5a;
+      border: none;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid #3c8d9e;
+    }
+    .copy-btn:hover {
+      background: #2e6b7c;
+      border-color: #6bc9dd;
+    }
+    .remote-id-area {
+      display: flex;
+      flex: 3;
+      min-width: 220px;
+      gap: 0.5rem;
+    }
+    #remotePeerIdInput {
+      flex: 1;
+      background: #021820;
+      border: 1px solid #2f6b77;
+      border-radius: 2.5rem;
+      padding: 0.8rem 1.2rem;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    #remotePeerIdInput::placeholder {
+      color: #5f8892;
+      font-weight: 400;
+    }
+    #remotePeerIdInput:focus {
+      border-color: #00c8e0;
+      box-shadow: 0 0 12px #0099b0;
+    }
+    .connect-btn {
+      background: #00a6c0;
+      border: none;
+      color: #000e14;
+      font-weight: bold;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2.5rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #00c2d1;
+      transition: 0.2s;
+      border: 1px solid #7ee4f0;
+      white-space: nowrap;
+    }
+    .connect-btn:hover {
+      background: #0ed9e8;
+      box-shadow: 0 0 18px #00b8cb;
+    }
+    .status-badge {
+      background: #122b33;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.8rem 0 0.2rem;
+    }
+    .led {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6c757d;
+      display: inline-block;
+    }
+    .led.connected {
+      background: #2ecc71;
+      box-shadow: 0 0 15px #2ecc71;
+    }
+    .file-transfer-area {
+      background: rgba(5, 20, 25, 0.7);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .file-selector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .custom-file-upload {
+      background: #17323b;
+      padding: 0.7rem 1.5rem;
+      border-radius: 2.5rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #308090;
+      transition: 0.2s;
+    }
+    .custom-file-upload:hover {
+      background: #1f4957;
+    }
+    #fileInput {
+      display: none;
+    }
+    .send-btn {
+      background: #2a7f6e;
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 0.7rem 1.8rem;
+      border-radius: 2.5rem;
+      background: #0b7b6b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid #3faa99;
+      transition: 0.2s;
+    }
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #2f5350;
+      border-color: #3e5e5a;
+    }
+    .send-btn:not(:disabled):hover {
+      background: #0f9b86;
+    }
+    .progress-container {
+      margin: 1rem 0 0.5rem;
+      background: #0a1e24;
+      height: 0.6rem;
+      border-radius: 20px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #2ad4c1;
+      transition: width 0.15s ease;
+    }
+    .file-info {
+      font-size: 0.9rem;
+      color: #b5d9e0;
+      margin-top: 0.5rem;
+      word-break: break-word;
+    }
+    .log {
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      background: #05161c;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      color: #b3e0e8;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+    hr {
+      border-color: rgba(255,255,255,0.1);
+      margin: 1.2rem 0 0.8rem;
+    }
+    button {
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>
+    📡 WiFiDrop <span>P2P</span>
+  </h1>
+  <div class="subtitle">No internet · same network · direct transfer</div>
+
+  <!-- Connection panel -->
+  <div class="connection-panel">
+    <div class="id-section">
+      <div class="my-id-box">
+        <div><label>Your ID</label><span id="myPeerId">—</span></div>
+        <button id="copyIdBtn" class="copy-btn" title="Copy your ID">📋 Copy</button>
+      </div>
+    </div>
+    <div class="id-section">
+      <div class="remote-id-area">
+        <input type="text" id="remotePeerIdInput" placeholder="Paste remote ID" autocomplete="off" />
+        <button id="connectBtn" class="connect-btn">🔗 Connect</button>
+      </div>
+    </div>
+    <div class="status-badge">
+      <span id="connectionLed" class="led"></span>
+      <span id="connectionStatusText">Not connected</span>
+    </div>
+  </div>
+
+  <!-- File transfer -->
+  <div class="file-transfer-area">
+    <div class="file-selector">
+      <label for="fileInput" class="custom-file-upload">
+        📁 Choose File
+      </label>
+      <input type="file" id="fileInput" />
+      <button id="sendFileBtn" class="send-btn" disabled>📤 Send</button>
+    </div>
+    <div id="selectedFileName" class="file-info">No file selected</div>
+    <div class="progress-container" id="progressContainer">
+      <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+    </div>
+    <div id="logArea" class="log">⚡ Ready. Share your ID with another device on the same WiFi.</div>
+  </div>
+  <hr />
+  <div style="font-size:0.8rem; text-align:center; color:#7b9ca8;">Works peer-to-peer via WebRTC · No file size limit (browser dependent)</div>
+</div>
+
+<!-- PeerJS library (cloud peer server for signaling, but data goes P2P) -->
+<script src="https://unpkg.com/peerjs@1.5.1/dist/peerjs.min.js"></script>
+
+<script>
+  (function() {
+    // ----- DOM elements -----
+    const myPeerIdSpan = document.getElementById('myPeerId');
+    const copyIdBtn = document.getElementById('copyIdBtn');
+    const remotePeerIdInput = document.getElementById('remotePeerIdInput');
+    const connectBtn = document.getElementById('connectBtn');
+    const connectionLed = document.getElementById('connectionLed');
+    const connectionStatusText = document.getElementById('connectionStatusText');
+    const fileInput = document.getElementById('fileInput');
+    const sendFileBtn = document.getElementById('sendFileBtn');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressFill = document.getElementById('progressFill');
+    const logArea = document.getElementById('logArea');
+
+    // ----- State -----
+    let peer = null;
+    let currentConnection = null;   // active data connection
+    let myPeerId = null;
+    let isConnected = false;
+    let pendingFile = null;        // File object selected
+
+    // ----- Helper: log message -----
+    function logMessage(text, isError = false) {
+      logArea.innerHTML = isError ? `❌ ${text}` : `📨 ${text}`;
+      console.log(text);
+    }
+
+    // Update UI connection state
+    function updateConnectionUI(connected, peerId = null) {
+      isConnected = connected;
+      if (connected) {
+        connectionLed.className = 'led connected';
+        connectionStatusText.textContent = `Connected to ${peerId || 'remote'}`;
+        sendFileBtn.disabled = false;
+      } else {
+        connectionLed.className = 'led';
+        connectionStatusText.textContent = 'Not connected';
+        sendFileBtn.disabled = true;
+      }
+    }
+
+    // Reset connection reference
+    function closeCurrentConnection() {
+      if (currentConnection) {
+        currentConnection.close();
+        currentConnection = null;
+      }
+      updateConnectionUI(false);
+    }
+
+    // ----- Initialize Peer -----
+    function initializePeer() {
+      // Create a random Peer ID (shorter, easy to share)
+      const peerId = 'wifi-' + Math.random().toString(36).substring(2, 8);
+      
+      try {
+        // Using PeerJS cloud server (free signaling). Data goes directly between peers.
+        peer = new Peer(peerId, {
+          host: '0.peerjs.com',
+          port: 443,
+          secure: true,
+          debug: 0  // set to 1 or 2 for console debug if needed
+        });
+      } catch (e) {
+        logMessage('Failed to initialize peer: ' + e.message, true);
+        return;
+      }
+
+      // ---- Peer events ----
+      peer.on('open', (id) => {
+        myPeerId = id;
+        myPeerIdSpan.textContent = id;
+        logMessage('Your ID is ready. Share it!');
+      });
+
+      peer.on('connection', (conn) => {
+        // Incoming connection request
+        logMessage(`Incoming connection from ${conn.peer}`);
+        
+        // If already connected to someone else, politely decline or replace.
+        if (currentConnection && currentConnection.peer !== conn.peer) {
+          logMessage('Already connected. Closing previous connection.');
+          closeCurrentConnection();
+        }
+
+        setupConnection(conn);
+      });
+
+      peer.on('error', (err) => {
+        logMessage('Peer error: ' + err.message, true);
+        // Attempt to recover if possible
+        if (err.type === 'peer-unavailable') {
+          logMessage('Remote peer not found. Check ID and WiFi.', true);
+        }
+      });
+
+      peer.on('disconnected', () => {
+        logMessage('Peer disconnected from signaling. Reconnecting...');
+        if (peer && !peer.destroyed) {
+          peer.reconnect();
+        }
+      });
+
+      peer.on('close', () => {
+        logMessage('Peer connection closed.');
+        closeCurrentConnection();
+      });
+    }
+
+    // ----- Setup data connection (both sides) -----
+    function setupConnection(conn) {
+      // Clean previous connection if exists
+      if (currentConnection && currentConnection !== conn) {
+        currentConnection.close();
+      }
+      currentConnection = conn;
+
+      conn.on('open', () => {
+        logMessage(`✅ Connected to ${conn.peer}`);
+        updateConnectionUI(true, conn.peer);
+        
+        // If we have a pending file to send after connection, we could auto-send? 
+        // Better to let user press send again.
+      });
+
+      conn.on('data', (data) => {
+        // Receiving file data
+        if (data && data.fileName && data.fileData instanceof ArrayBuffer) {
+          receiveFile(data.fileName, data.fileData, data.fileType);
+        } else if (data && data.type === 'file-start') {
+          logMessage(`Receiving file: ${data.fileName} (${formatBytes(data.size)})`);
+        } else {
+          logMessage('Received unknown data type.');
+        }
+      });
+
+      conn.on('close', () => {
+        logMessage('Connection closed.');
+        if (currentConnection === conn) {
+          currentConnection = null;
+          updateConnectionUI(false);
+        }
+      });
+
+      conn.on('error', (err) => {
+        logMessage('Connection error: ' + err.message, true);
+      });
+    }
+
+    // ----- Connect to remote peer manually -----
+    function connectToRemotePeer() {
+      const remoteId = remotePeerIdInput.value.trim();
+      if (!remoteId) {
+        logMessage('Please enter a remote Peer ID.', true);
+        return;
+      }
+      if (!peer || peer.destroyed) {
+        logMessage('Local peer not ready. Wait a moment.', true);
+        return;
+      }
+      if (currentConnection && currentConnection.peer === remoteId) {
+        logMessage('Already connected to that peer.');
+        return;
+      }
+
+      // Close existing connection if any
+      if (currentConnection) {
+        closeCurrentConnection();
+      }
+
+      logMessage(`Connecting to ${remoteId}...`);
+      const conn = peer.connect(remoteId, {
+        reliable: true,
+        serialization: 'binary'  // important for binary file transfer
+      });
+      
+      setupConnection(conn);
+    }
+
+    // ----- Send file over data connection -----
+    function sendFileToPeer() {
+      if (!currentConnection || !isConnected) {
+        logMessage('No active connection. Connect first.', true);
+        return;
+      }
+      if (!pendingFile) {
+        logMessage('Please select a file first.', true);
+        return;
+      }
+
+      const file = pendingFile;
+      const fileSize = file.size;
+      logMessage(`Sending ${file.name} (${formatBytes(fileSize)})...`);
+      
+      // Show progress
+      progressContainer.style.display = 'block';
+      progressFill.style.width = '0%';
+
+      const reader = new FileReader();
+      
+      reader.onload = (event) => {
+        const arrayBuffer = event.target.result;
+        
+        // Send metadata + file data as object
+        const payload = {
+          fileName: file.name,
+          fileType: file.type || 'application/octet-stream',
+          fileData: arrayBuffer
+        };
+
+        try {
+          currentConnection.send(payload);
+          progressFill.style.width = '100%';
+          logMessage(`File "${file.name}" sent successfully.`);
+          
+          // Reset selection after send? keep file but allow re-send.
+          setTimeout(() => {
+            progressContainer.style.display = 'none';
+            progressFill.style.width = '0%';
+          }, 1500);
+        } catch (err) {
+          logMessage('Send failed: ' + err.message, true);
+          progressContainer.style.display = 'none';
+        }
+      };
+
+      reader.onerror = () => {
+        logMessage('Error reading file.', true);
+        progressContainer.style.display = 'none';
+      };
+
+      reader.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const percent = Math.round((e.loaded / e.total) * 100);
+          progressFill.style.width = percent + '%';
+        }
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ----- Receive file and trigger download -----
+    function receiveFile(fileName, arrayBuffer, fileType) {
+      logMessage(`Received file: ${fileName} (${formatBytes(arrayBuffer.byteLength)})`);
+      
+      const blob = new Blob([arrayBuffer], { type: fileType || 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      logMessage(`Download started for ${fileName}`);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // ----- UI Event Listeners -----
+    copyIdBtn.addEventListener('click', () => {
+      if (!myPeerId) {
+        logMessage('ID not generated yet.', true);
+        return;
+      }
+      navigator.clipboard.writeText(myPeerId).then(() => {
+        logMessage('📋 ID copied to clipboard!');
+      }).catch(() => {
+        prompt('Copy your ID manually:', myPeerId);
+      });
+    });
+
+    connectBtn.addEventListener('click', connectToRemotePeer);
+
+    // File input change
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        pendingFile = file;
+        selectedFileName.textContent = `📄 ${file.name} (${formatBytes(file.size)})`;
+        // Enable send only if connected
+        sendFileBtn.disabled = !isConnected;
+      } else {
+        pendingFile = null;
+        selectedFileName.textContent = 'No file selected';
+        sendFileBtn.disabled = true;
+      }
+    });
+
+    sendFileBtn.addEventListener('click', sendFileToPeer);
+
+    // Optional: remote input enter key
+    remotePeerIdInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        connectToRemotePeer();
+      }
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      if (currentConnection) {
+        currentConnection.close();
+      }
+      if (peer && !peer.destroyed) {
+        peer.destroy();
+      }
+    });
+
+    // Start everything
+    initializePeer();
+
+    // Handle edge case: if peer takes time, show loading
+    setTimeout(() => {
+      if (!myPeerId && peer && !peer.destroyed) {
+        logMessage('Still generating ID... ensure no firewall blocks WebRTC.');
+      }
+    }, 3000);
+  })();
+</script>
+</body>
+</html>
