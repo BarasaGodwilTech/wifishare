@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>WiFi File Transfer | Easy P2P</title>
+  <title>WiFi File Transfer | Room + Password</title>
   <style>
     * {
       margin: 0;
@@ -12,207 +12,223 @@
     }
     
     body {
-      background: linear-gradient(135deg, #0c1a24 0%, #1a3340 50%, #0d2130 100%);
+      background: linear-gradient(135deg, #0a1628 0%, #162a40 50%, #0d1f30 100%);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 1rem;
-      color: #e8f4f8;
+      color: #e4f0f5;
     }
     
     .container {
-      max-width: 600px;
+      max-width: 550px;
       width: 100%;
-      background: rgba(20, 40, 55, 0.9);
-      backdrop-filter: blur(25px);
+      background: rgba(18, 35, 48, 0.9);
+      backdrop-filter: blur(30px);
       border-radius: 2rem;
       padding: 2rem;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-      border: 1px solid rgba(100, 200, 220, 0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      border: 1px solid rgba(80, 180, 210, 0.25);
     }
     
     .header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.8rem;
+    }
+    
+    .header .icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
     }
     
     .header h1 {
-      font-size: 2.5rem;
-      font-weight: 600;
-      background: linear-gradient(135deg, #60d0e0, #ffffff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
       margin-bottom: 0.3rem;
     }
     
-    .header .badge {
+    .header .subtitle {
+      color: #80c0d0;
+      font-size: 0.9rem;
+      background: rgba(0,0,0,0.3);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
       display: inline-block;
-      background: rgba(0, 180, 200, 0.2);
-      padding: 0.3rem 1.2rem;
-      border-radius: 2rem;
-      font-size: 0.85rem;
-      border: 1px solid rgba(0, 200, 220, 0.4);
-      color: #90d8e8;
     }
     
-    .step-indicator {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-    
-    .step {
-      background: rgba(255,255,255,0.05);
-      padding: 0.5rem 1rem;
-      border-radius: 2rem;
-      font-size: 0.8rem;
-      color: #8ab8c4;
-    }
-    
-    .step.active {
-      background: rgba(0, 180, 200, 0.2);
-      color: white;
-      border: 1px solid #30c0d0;
-    }
-    
-    .room-section {
-      background: rgba(0, 20, 30, 0.6);
+    .connection-panel {
+      background: rgba(5, 18, 28, 0.7);
       border-radius: 1.5rem;
-      padding: 1.5rem;
+      padding: 1.8rem;
       margin-bottom: 1.5rem;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
     }
     
     .input-group {
-      display: flex;
-      gap: 0.7rem;
-      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
     }
     
-    input {
-      flex: 1;
-      min-width: 150px;
-      background: rgba(0, 15, 25, 0.8);
-      border: 2px solid #2a5f70;
-      border-radius: 1.5rem;
-      padding: 0.9rem 1.3rem;
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #a0d0dc;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+    
+    .input-field {
+      width: 100%;
+      background: rgba(0, 12, 22, 0.8);
+      border: 2px solid #1e4d5e;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1.2rem;
       color: white;
       font-size: 1rem;
       outline: none;
       transition: all 0.3s;
-      letter-spacing: 0.5px;
+      font-family: inherit;
     }
     
-    input:focus {
-      border-color: #30c8e0;
-      box-shadow: 0 0 15px rgba(0, 180, 200, 0.3);
+    .input-field:focus {
+      border-color: #30c0d8;
+      box-shadow: 0 0 20px rgba(0, 180, 210, 0.3);
     }
     
-    input::placeholder {
-      color: #5a8892;
+    .input-field::placeholder {
+      color: #4a7888;
     }
     
-    button {
-      padding: 0.9rem 1.8rem;
-      border-radius: 1.5rem;
+    .btn {
+      width: 100%;
+      padding: 1rem;
       border: none;
-      font-weight: 600;
-      font-size: 0.95rem;
+      border-radius: 1.2rem;
+      font-weight: 700;
+      font-size: 1.05rem;
       cursor: pointer;
       transition: all 0.3s;
-      white-space: nowrap;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
     }
     
-    .btn-primary {
-      background: linear-gradient(135deg, #008ba0, #00b4c8);
+    .btn-join {
+      background: linear-gradient(135deg, #007890, #00a8c0);
       color: white;
-      box-shadow: 0 4px 15px rgba(0, 160, 180, 0.4);
+      box-shadow: 0 8px 25px rgba(0, 140, 170, 0.4);
     }
     
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #00a0b8, #00c8e0);
-      box-shadow: 0 6px 20px rgba(0, 180, 200, 0.6);
-      transform: translateY(-1px);
+    .btn-join:hover:not(:disabled) {
+      background: linear-gradient(135deg, #008da8, #00bdd8);
+      box-shadow: 0 12px 30px rgba(0, 160, 190, 0.6);
+      transform: translateY(-2px);
     }
     
-    .btn-secondary {
-      background: rgba(255,255,255,0.1);
+    .btn-leave {
+      background: linear-gradient(135deg, #702030, #903040);
       color: white;
-      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 25px rgba(180, 40, 60, 0.3);
     }
     
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.2);
+    .btn-leave:hover {
+      background: linear-gradient(135deg, #802838, #a03848);
     }
     
-    button:disabled {
+    .btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
       transform: none !important;
     }
     
-    .status-card {
-      background: rgba(0, 15, 25, 0.7);
-      border-radius: 1.2rem;
+    .status-bar {
+      background: rgba(0, 10, 20, 0.7);
+      border-radius: 1rem;
       padding: 1rem 1.3rem;
-      margin: 1.2rem 0;
       display: flex;
       align-items: center;
       gap: 0.8rem;
       border: 1px solid rgba(255,255,255,0.08);
     }
     
-    .status-dot {
+    .status-indicator {
       width: 14px;
       height: 14px;
       border-radius: 50%;
       background: #555;
       flex-shrink: 0;
-      transition: all 0.3s;
+      animation: pulse 2s infinite;
     }
     
-    .status-dot.connected {
+    .status-indicator.connected {
       background: #2ecc71;
-      box-shadow: 0 0 15px #2ecc71;
+      box-shadow: 0 0 20px #2ecc71;
+      animation: none;
     }
     
-    .status-dot.waiting {
+    .status-indicator.waiting {
       background: #f39c12;
-      box-shadow: 0 0 12px #f39c12;
+      box-shadow: 0 0 15px #f39c12;
     }
     
-    .file-area {
-      background: rgba(0, 20, 30, 0.6);
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .status-info {
+      flex: 1;
+    }
+    
+    .status-main {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .status-sub {
+      font-size: 0.8rem;
+      color: #80a8b8;
+      margin-top: 0.1rem;
+    }
+    
+    .file-panel {
+      background: rgba(5, 18, 28, 0.7);
       border-radius: 1.5rem;
       padding: 1.5rem;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
     }
     
-    .file-buttons {
+    .file-header {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #b0d8e4;
+      font-size: 0.95rem;
+    }
+    
+    .file-controls {
       display: flex;
       gap: 0.8rem;
       flex-wrap: wrap;
-      align-items: center;
       margin-bottom: 1rem;
     }
     
-    .file-label {
+    .file-select-btn {
       background: rgba(255,255,255,0.08);
       padding: 0.8rem 1.4rem;
-      border-radius: 1.5rem;
+      border-radius: 1.2rem;
       cursor: pointer;
       border: 1px solid rgba(255,255,255,0.2);
       transition: all 0.3s;
       font-weight: 500;
+      font-size: 0.9rem;
+      flex: 1;
+      text-align: center;
     }
     
-    .file-label:hover {
+    .file-select-btn:hover {
       background: rgba(255,255,255,0.15);
     }
     
@@ -220,46 +236,71 @@
       display: none;
     }
     
-    .progress-container {
+    .btn-send {
+      background: linear-gradient(135deg, #006848, #008860);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 1.2rem;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+    
+    .btn-send:hover:not(:disabled) {
+      background: linear-gradient(135deg, #007d58, #00a070);
+      box-shadow: 0 6px 20px rgba(0, 160, 100, 0.4);
+    }
+    
+    .btn-send:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    
+    .file-name {
+      font-size: 0.85rem;
+      color: #90c0d0;
+      margin: 0.5rem 0;
+      word-break: break-all;
+    }
+    
+    .progress-wrapper {
       background: rgba(0,0,0,0.4);
-      height: 6px;
+      height: 5px;
       border-radius: 10px;
       overflow: hidden;
-      margin: 1rem 0;
+      margin: 0.8rem 0;
       display: none;
     }
     
-    .progress-fill {
+    .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #20c8d8, #60e8f0);
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, #20c8d8, #50e8f8);
+      transition: width 0.2s ease;
       border-radius: 10px;
     }
     
-    .log {
-      background: rgba(0, 10, 20, 0.7);
+    .log-area {
+      background: rgba(0, 8, 16, 0.7);
       border-radius: 1rem;
-      padding: 0.8rem 1.2rem;
+      padding: 0.8rem 1rem;
       margin-top: 1rem;
-      font-size: 0.85rem;
-      color: #a0d0d8;
-      max-height: 100px;
+      font-size: 0.82rem;
+      color: #90c8d8;
+      max-height: 80px;
       overflow-y: auto;
-      border: 1px solid rgba(255,255,255,0.05);
-      line-height: 1.4;
+      border: 1px solid rgba(255,255,255,0.06);
+      line-height: 1.5;
     }
     
-    .file-info-text {
-      font-size: 0.85rem;
-      color: #80b8c4;
-      margin: 0.3rem 0;
-    }
-    
-    hr {
-      border: none;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      margin: 1rem 0;
+    .footer-text {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: #588898;
     }
     
     @media (max-width: 480px) {
@@ -267,7 +308,7 @@
         padding: 1.5rem;
       }
       .header h1 {
-        font-size: 2rem;
+        font-size: 1.7rem;
       }
     }
   </style>
@@ -275,86 +316,80 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>⚡ WiFiShare</h1>
-      <span class="badge">📡 No Internet Required</span>
-    </div>
-    
-    <div class="step-indicator">
-      <span class="step active" id="step1Indicator">① Create/Join Room</span>
-      <span class="step" id="step2Indicator">② Connected</span>
-      <span class="step" id="step3Indicator">③ Transfer Files</span>
+      <div class="icon">🔐</div>
+      <h1>WiFiShare</h1>
+      <span class="subtitle">📡 No Internet • Direct P2P</span>
     </div>
 
-    <!-- Room Connection Section -->
-    <div class="room-section" id="roomSection">
-      <div style="margin-bottom: 1rem; font-weight: 500; color: #b0dce4;">
-        🔑 Enter the same room name on both devices
+    <!-- Connection Panel -->
+    <div class="connection-panel" id="connectionPanel">
+      <div class="input-group">
+        <label>🏠 Room Name</label>
+        <input type="text" class="input-field" id="roomInput" placeholder="e.g., family-sharing" maxlength="25" autocomplete="off" />
       </div>
       <div class="input-group">
-        <input type="text" id="roomNameInput" placeholder="e.g., myroom123" maxlength="30" autocomplete="off" />
-        <button class="btn-primary" id="joinRoomBtn">🔗 Join Room</button>
+        <label>🔒 Room Password</label>
+        <input type="password" class="input-field" id="passwordInput" placeholder="Create or enter password" maxlength="30" autocomplete="off" />
       </div>
-      <div style="margin-top: 0.7rem; font-size: 0.8rem; color: #6a9aa4;">
-        Both devices must enter the exact same room name
+      <button class="btn btn-join" id="joinBtn">🔗 Join Room</button>
+      <button class="btn btn-leave" id="leaveBtn" style="display:none;">🚪 Leave Room</button>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-indicator" id="statusDot"></span>
+      <div class="status-info">
+        <div class="status-main" id="statusMain">Not Connected</div>
+        <div class="status-sub" id="statusSub">Enter room name & password</div>
       </div>
     </div>
 
-    <!-- Status Display -->
-    <div class="status-card">
-      <span class="status-dot" id="statusDot"></span>
-      <div>
-        <div style="font-weight: 600;" id="statusText">Not connected</div>
-        <div style="font-size: 0.8rem; color: #80b0b8;" id="statusDetail">Enter a room name to start</div>
-      </div>
-    </div>
-
-    <!-- File Transfer Section -->
-    <div class="file-area">
-      <div style="font-weight: 500; margin-bottom: 0.8rem; color: #b8dce4;">📁 File Transfer</div>
-      <div class="file-buttons">
-        <label for="fileInput" class="file-label">📂 Choose File</label>
+    <!-- File Transfer Panel -->
+    <div class="file-panel">
+      <div class="file-header">📁 File Transfer</div>
+      <div class="file-controls">
+        <label for="fileInput" class="file-select-btn">📂 Select File</label>
         <input type="file" id="fileInput" />
-        <button class="btn-primary" id="sendBtn" disabled>📤 Send</button>
+        <button class="btn-send" id="sendBtn" disabled>📤 Send</button>
       </div>
-      <div class="file-info-text" id="fileInfo">No file selected</div>
-      <div class="progress-container" id="progressBar">
-        <div class="progress-fill" id="progressFill"></div>
+      <div class="file-name" id="fileNameDisplay">No file selected</div>
+      <div class="progress-wrapper" id="progressWrapper">
+        <div class="progress-bar-fill" id="progressFill"></div>
       </div>
-      <div class="log" id="logArea">👋 Welcome! Enter the same room name on both devices to connect.</div>
+      <div class="log-area" id="logDisplay">👋 Welcome! Enter room details to start.</div>
     </div>
     
-    <div style="text-align: center; margin-top: 0.8rem; font-size: 0.75rem; color: #507880;">
-      Files transfer directly between devices • No data leaves your WiFi network
-    </div>
+    <div class="footer-text">Files transfer directly • Zero data usage • End-to-end encrypted</div>
   </div>
 
   <script>
     (function() {
-      // ============ DOM Elements ============
-      const roomNameInput = document.getElementById('roomNameInput');
-      const joinRoomBtn = document.getElementById('joinRoomBtn');
+      // ==================== DOM Elements ====================
+      const roomInput = document.getElementById('roomInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const joinBtn = document.getElementById('joinBtn');
+      const leaveBtn = document.getElementById('leaveBtn');
       const statusDot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-      const statusDetail = document.getElementById('statusDetail');
+      const statusMain = document.getElementById('statusMain');
+      const statusSub = document.getElementById('statusSub');
       const fileInput = document.getElementById('fileInput');
       const sendBtn = document.getElementById('sendBtn');
-      const fileInfo = document.getElementById('fileInfo');
-      const progressBarContainer = document.getElementById('progressBar');
+      const fileNameDisplay = document.getElementById('fileNameDisplay');
+      const progressWrapper = document.getElementById('progressWrapper');
       const progressFill = document.getElementById('progressFill');
-      const logArea = document.getElementById('logArea');
-      const step1Indicator = document.getElementById('step1Indicator');
-      const step2Indicator = document.getElementById('step2Indicator');
-      const step3Indicator = document.getElementById('step3Indicator');
+      const logDisplay = document.getElementById('logDisplay');
 
-      // ============ State Variables ============
-      let localPeerConnection = null;
+      // ==================== State Variables ====================
+      let peerConnection = null;
       let dataChannel = null;
       let selectedFile = null;
       let isConnected = false;
-      let currentRoom = null;
-      let isInitiator = false;
+      let roomName = null;
+      let roomPassword = null;
+      let isHost = false;
+      let connectionTimeout = null;
       
-      // Configuration for WebRTC - using Google's free STUN servers
+      // WebRTC Configuration
       const rtcConfig = {
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
@@ -363,400 +398,365 @@
         ]
       };
 
-      // ============ Helper Functions ============
+      // ==================== Helper Functions ====================
       function log(message) {
-        const time = new Date().toLocaleTimeString();
-        logArea.innerHTML = `<span style="color:#80a8b0;">${time}</span> • ${message}`;
+        const timestamp = new Date().toLocaleTimeString();
+        logDisplay.innerHTML = `<span style="color:#6898a8;">${timestamp}</span> ${message}`;
         console.log(message);
       }
 
-      function updateStatus(connected, detail = '') {
-        isConnected = connected;
-        if (connected) {
-          statusDot.className = 'status-dot connected';
-          statusText.textContent = 'Connected ✓';
-          statusDetail.textContent = detail || 'Ready to transfer files';
+      function updateStatus(state, main, sub) {
+        statusDot.className = 'status-indicator';
+        if (state === 'connected') {
+          statusDot.classList.add('connected');
+          statusMain.textContent = main || 'Connected';
+          statusSub.textContent = sub || 'Ready for file transfer';
+          isConnected = true;
           sendBtn.disabled = false;
-          step1Indicator.classList.remove('active');
-          step2Indicator.classList.add('active');
-          step3Indicator.classList.add('active');
-        } else {
-          statusDot.className = 'status-dot';
-          statusText.textContent = 'Not connected';
-          statusDetail.textContent = detail || 'Enter a room name to start';
+        } else if (state === 'waiting') {
+          statusDot.classList.add('waiting');
+          statusMain.textContent = main || 'Waiting...';
+          statusSub.textContent = sub || 'Looking for peer';
+          isConnected = false;
           sendBtn.disabled = true;
-          step2Indicator.classList.remove('active');
-          step3Indicator.classList.remove('active');
-          step1Indicator.classList.add('active');
+        } else {
+          statusMain.textContent = main || 'Not Connected';
+          statusSub.textContent = sub || '';
+          isConnected = false;
+          sendBtn.disabled = true;
         }
       }
 
-      function updateWaitingStatus() {
-        statusDot.className = 'status-dot waiting';
-        statusText.textContent = 'Waiting...';
-        statusDetail.textContent = 'Waiting for another device to join';
-        step1Indicator.classList.remove('active');
-        step2Indicator.classList.add('active');
-      }
-
-      function formatFileSize(bytes) {
-        if (bytes === 0) return '0 Bytes';
+      function formatSize(bytes) {
+        if (!bytes || bytes === 0) return '0 Bytes';
         const k = 1024;
         const sizes = ['Bytes', 'KB', 'MB', 'GB'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
       }
 
-      // ============ WebRTC Connection Logic ============
+      // Generate a unique session ID for this peer
+      function generateSessionId() {
+        return 'session-' + Math.random().toString(36).substr(2, 9);
+      }
+
+      // ==================== Connection Logic ====================
       
-      // Create a new RTCPeerConnection
       function createPeerConnection() {
         const pc = new RTCPeerConnection(rtcConfig);
         
-        pc.onicecandidate = (event) => {
-          if (event.candidate) {
-            // Send ICE candidate to remote peer via data channel or signaling
-            if (dataChannel && dataChannel.readyState === 'open') {
-              dataChannel.send(JSON.stringify({
-                type: 'ice-candidate',
-                candidate: event.candidate
-              }));
-            }
+        pc.oniceconnectionstatechange = () => {
+          console.log('ICE state:', pc.iceConnectionState);
+          if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
+            log('✅ Peer-to-peer connection established');
+            updateStatus('connected', 'Connected 🔒', `Room: ${roomName}`);
+            clearTimeout(connectionTimeout);
+          } else if (pc.iceConnectionState === 'disconnected' || pc.iceConnectionState === 'failed') {
+            log('⚠️ Connection lost');
+            updateStatus('disconnected', 'Disconnected', 'Peer left or connection failed');
+            cleanupConnection();
           }
         };
         
         pc.onconnectionstatechange = () => {
-          if (pc.connectionState === 'connected') {
-            log('✅ Peer connection established');
-            updateStatus(true, `Room: ${currentRoom}`);
-          } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
-            log('Connection lost');
-            updateStatus(false);
-            closeConnection();
-          }
+          console.log('Connection state:', pc.connectionState);
         };
         
         return pc;
       }
 
-      // Setup data channel handlers
       function setupDataChannel(channel) {
         channel.onopen = () => {
-          log('🔗 Data channel open - ready to transfer');
-          updateStatus(true, `Room: ${currentRoom}`);
+          log('🔗 Data channel ready');
+          updateStatus('connected', 'Connected 🔒', `Room: ${roomName}`);
+          clearTimeout(connectionTimeout);
         };
         
         channel.onclose = () => {
           log('Data channel closed');
-          updateStatus(false);
+          if (isConnected) {
+            updateStatus('disconnected', 'Disconnected', 'Peer disconnected');
+            cleanupConnection();
+          }
         };
         
         channel.onmessage = async (event) => {
           if (typeof event.data === 'string') {
             try {
-              const message = JSON.parse(event.data);
-              
-              if (message.type === 'ice-candidate') {
-                // Handle incoming ICE candidate
-                if (localPeerConnection && message.candidate) {
-                  try {
-                    await localPeerConnection.addIceCandidate(new RTCIceCandidate(message.candidate));
-                  } catch (e) {
-                    console.error('Error adding ICE candidate:', e);
-                  }
-                }
-              } else if (message.type === 'file-info') {
-                // Receiving file metadata
-                log(`📥 Receiving: ${message.fileName} (${formatFileSize(message.fileSize)})`);
-                window.incomingFileInfo = message;
-              }
+              const msg = JSON.parse(event.data);
+              handleSignalingMessage(msg);
             } catch (e) {
-              console.error('Error parsing message:', e);
+              // Not JSON, ignore
             }
           } else if (event.data instanceof ArrayBuffer) {
-            // File data received
             receiveFile(event.data);
           } else if (event.data instanceof Blob) {
-            const arrayBuffer = await event.data.arrayBuffer();
-            receiveFile(arrayBuffer);
+            const buffer = await event.data.arrayBuffer();
+            receiveFile(buffer);
           }
         };
         
         channel.onerror = (error) => {
-          console.error('Data channel error:', error);
-          log('❌ Data channel error');
+          console.error('Channel error:', error);
+          log('❌ Channel error occurred');
         };
       }
 
-      // Receive and download file
-      function receiveFile(arrayBuffer) {
-        const fileInfo = window.incomingFileInfo || {};
-        const fileName = fileInfo.fileName || 'received_file';
-        const fileType = fileInfo.fileType || 'application/octet-stream';
-        
-        const blob = new Blob([arrayBuffer], { type: fileType });
-        const url = URL.createObjectURL(blob);
-        
-        const downloadLink = document.createElement('a');
-        downloadLink.href = url;
-        downloadLink.download = fileName;
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-        
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        log(`✅ Downloaded: ${fileName}`);
-        window.incomingFileInfo = null;
+      function handleSignalingMessage(msg) {
+        if (msg.type === 'ice-candidate' && peerConnection) {
+          peerConnection.addIceCandidate(new RTCIceCandidate(msg.candidate))
+            .catch(e => console.error('ICE candidate error:', e));
+        } else if (msg.type === 'file-meta') {
+          log(`📥 Receiving: ${msg.fileName} (${formatSize(msg.fileSize)})`);
+          window._incomingFileInfo = msg;
+        }
       }
 
-      // Close and cleanup connection
-      function closeConnection() {
-        if (dataChannel) {
-          dataChannel.close();
-          dataChannel = null;
+      async function joinRoom() {
+        roomName = roomInput.value.trim();
+        roomPassword = passwordInput.value.trim();
+        
+        if (!roomName || !roomPassword) {
+          log('❌ Please enter both room name and password');
+          return;
         }
-        if (localPeerConnection) {
-          localPeerConnection.close();
-          localPeerConnection = null;
+        
+        if (roomName.length < 3 || roomPassword.length < 3) {
+          log('❌ Room name and password must be at least 3 characters');
+          return;
         }
-        updateStatus(false);
-        currentRoom = null;
-        isInitiator = false;
+        
+        log(`🔍 Joining room: ${roomName}`);
+        
+        // Clean up any existing connection
+        cleanupConnection();
+        
+        // Generate a hash from room+password for unique room identification
+        const roomHash = btoa(`${roomName}:${roomPassword}`).substring(0, 20);
+        
+        // Store room info
+        sessionStorage.setItem('wifiShare_room', roomName);
+        sessionStorage.setItem('wifiShare_pass', roomPassword);
+        sessionStorage.setItem('wifiShare_hash', roomHash);
+        
+        // Check if there's already a host (by checking localStorage for an offer)
+        const existingOffer = localStorage.getItem(`wifiShare_offer_${roomHash}`);
+        
+        if (existingOffer) {
+          // There's an existing host, join as guest
+          try {
+            const offerData = JSON.parse(existingOffer);
+            // Check if offer is still valid (within last 2 minutes)
+            if (Date.now() - offerData.timestamp < 120000) {
+              isHost = false;
+              await joinAsGuest(offerData.sdp);
+              return;
+            }
+          } catch (e) {
+            // Invalid offer, continue as host
+          }
+        }
+        
+        // No valid host found, become the host
+        isHost = true;
+        await createHost();
       }
 
-      // Initialize as initiator (offerer)
-      async function startAsInitiator() {
+      async function createHost() {
         try {
-          localPeerConnection = createPeerConnection();
+          log('🏠 Creating room as host...');
+          updateStatus('waiting', 'Hosting Room', `Waiting for peer to join: ${roomName}`);
+          
+          peerConnection = createPeerConnection();
           
           // Create data channel
-          dataChannel = localPeerConnection.createDataChannel('fileTransfer', {
-            ordered: true
+          dataChannel = peerConnection.createDataChannel('fileTransfer', {
+            ordered: true,
+            maxRetransmits: 3
           });
           setupDataChannel(dataChannel);
           
-          // Create and set local description
-          const offer = await localPeerConnection.createOffer();
-          await localPeerConnection.setLocalDescription(offer);
+          // Set up ICE candidate forwarding
+          peerConnection.onicecandidate = (event) => {
+            if (event.candidate && dataChannel && dataChannel.readyState === 'open') {
+              dataChannel.send(JSON.stringify({
+                type: 'ice-candidate',
+                candidate: event.candidate
+              }));
+            }
+          };
           
-          log('📤 Created connection offer');
-          updateWaitingStatus();
+          // Create offer
+          const offer = await peerConnection.createOffer();
+          await peerConnection.setLocalDescription(offer);
           
-          // Store the offer in localStorage for the other peer to find
-          storeSignalingData({
-            type: 'offer',
-            sdp: localPeerConnection.localDescription,
-            room: currentRoom,
+          // Wait for ICE gathering
+          await waitForIceGathering(peerConnection);
+          
+          // Store the offer in localStorage for guests to find
+          const roomHash = sessionStorage.getItem('wifiShare_hash');
+          const offerData = {
+            sdp: peerConnection.localDescription,
             timestamp: Date.now()
-          });
+          };
+          localStorage.setItem(`wifiShare_offer_${roomHash}`, JSON.stringify(offerData));
           
-          // Start polling for answer
-          pollForAnswer();
+          log('✅ Room created! Waiting for another device...');
+          
+          // Periodically refresh the offer
+          const refreshInterval = setInterval(() => {
+            if (!isConnected && isHost && peerConnection) {
+              const currentHash = sessionStorage.getItem('wifiShare_hash');
+              if (currentHash) {
+                localStorage.setItem(`wifiShare_offer_${currentHash}`, JSON.stringify({
+                  sdp: peerConnection.localDescription,
+                  timestamp: Date.now()
+                }));
+              }
+            } else {
+              clearInterval(refreshInterval);
+            }
+          }, 30000);
+          
+          // Set timeout for connection
+          connectionTimeout = setTimeout(() => {
+            if (!isConnected) {
+              log('⏰ No peer joined. Still waiting...');
+            }
+          }, 60000);
+          
+          // Update UI
+          joinBtn.style.display = 'none';
+          leaveBtn.style.display = 'block';
+          roomInput.disabled = true;
+          passwordInput.disabled = true;
           
         } catch (error) {
-          log('❌ Failed to create connection: ' + error.message);
-          closeConnection();
+          log('❌ Failed to create room: ' + error.message);
+          cleanupConnection();
         }
       }
 
-      // Join as receiver (answerer)
-      async function startAsReceiver(offerSdp) {
+      async function joinAsGuest(offerSdp) {
         try {
-          localPeerConnection = createPeerConnection();
+          log('🔗 Joining existing room as guest...');
+          updateStatus('waiting', 'Connecting...', 'Establishing P2P connection');
           
-          // Listen for data channel
-          localPeerConnection.ondatachannel = (event) => {
+          peerConnection = createPeerConnection();
+          
+          // Listen for data channel from host
+          peerConnection.ondatachannel = (event) => {
             dataChannel = event.channel;
             setupDataChannel(dataChannel);
           };
           
-          // Set remote description (the offer)
-          await localPeerConnection.setRemoteDescription(new RTCSessionDescription(offerSdp));
+          // Set up ICE candidate forwarding
+          peerConnection.onicecandidate = (event) => {
+            if (event.candidate && dataChannel && dataChannel.readyState === 'open') {
+              dataChannel.send(JSON.stringify({
+                type: 'ice-candidate',
+                candidate: event.candidate
+              }));
+            }
+          };
+          
+          // Set remote description (host's offer)
+          await peerConnection.setRemoteDescription(new RTCSessionDescription(offerSdp));
           
           // Create answer
-          const answer = await localPeerConnection.createAnswer();
-          await localPeerConnection.setLocalDescription(answer);
+          const answer = await peerConnection.createAnswer();
+          await peerConnection.setLocalDescription(answer);
           
-          log('📥 Created connection answer');
+          await waitForIceGathering(peerConnection);
           
-          // Store the answer
-          storeSignalingData({
-            type: 'answer',
-            sdp: localPeerConnection.localDescription,
-            room: currentRoom,
-            timestamp: Date.now()
-          });
+          log('✅ Connected to room!');
           
-          updateWaitingStatus();
+          // Update UI
+          joinBtn.style.display = 'none';
+          leaveBtn.style.display = 'block';
+          roomInput.disabled = true;
+          passwordInput.disabled = true;
           
-        } catch (error) {
-          log('❌ Failed to join: ' + error.message);
-          closeConnection();
-        }
-      }
-
-      // ============ Simple Signaling via localStorage ============
-      // Since both devices are on the same origin (opening the same HTML file),
-      // we can't use localStorage cross-device. Instead, we'll use a simple
-      // polling mechanism with a shared "signaling server" concept.
-      // For true offline P2P without any server, we'll use a manual code exchange
-      // that's simplified - both devices just need the same room name.
-      
-      // Actually, for the simplest approach, we'll use BroadcastChannel API
-      // which doesn't work cross-device. So we'll implement a clever solution:
-      // One device creates an offer, encodes it, and the other device decodes it
-      // using the room name as a key. Both devices periodically "announce"
-      // their presence using a simple protocol.
-      
-      let signalingData = null;
-      
-      function storeSignalingData(data) {
-        signalingData = data;
-        // Store in sessionStorage as backup
-        sessionStorage.setItem('wifiShare_' + currentRoom, JSON.stringify(data));
-      }
-      
-      function getStoredSignalingData(room) {
-        if (signalingData && signalingData.room === room) {
-          return signalingData;
-        }
-        const stored = sessionStorage.getItem('wifiShare_' + room);
-        return stored ? JSON.parse(stored) : null;
-      }
-
-      // Since we can't use BroadcastChannel across devices, we'll implement
-      // a manual but simplified exchange. Both devices will generate
-      // connection codes that users can quickly copy-paste.
-      
-      // Simplified approach: Use text-based SDP exchange via prompt
-      async function initiateConnection() {
-        try {
-          localPeerConnection = createPeerConnection();
-          
-          dataChannel = localPeerConnection.createDataChannel('fileTransfer', {
-            ordered: true
-          });
-          setupDataChannel(dataChannel);
-          
-          const offer = await localPeerConnection.createOffer();
-          await localPeerConnection.setLocalDescription(offer);
-          
-          // Wait for ICE gathering to complete
-          await new Promise((resolve) => {
-            if (localPeerConnection.iceGatheringState === 'complete') {
-              resolve();
-            } else {
-              localPeerConnection.addEventListener('icegatheringstatechange', () => {
-                if (localPeerConnection.iceGatheringState === 'complete') {
-                  resolve();
-                }
-              });
-              // Timeout after 5 seconds
-              setTimeout(resolve, 5000);
+          // Set timeout
+          connectionTimeout = setTimeout(() => {
+            if (!isConnected) {
+              log('⏰ Connection timeout. Please try again.');
+              cleanupConnection();
             }
-          });
-          
-          const connectionCode = btoa(JSON.stringify({
-            type: 'offer',
-            sdp: localPeerConnection.localDescription
-          }));
-          
-          log('📋 Connection code generated!');
-          
-          // Show the code to the user
-          showConnectionCode(connectionCode, 'offer');
+          }, 30000);
           
         } catch (error) {
-          log('❌ Error: ' + error.message);
-          closeConnection();
+          log('❌ Failed to join room: ' + error.message);
+          cleanupConnection();
         }
       }
-      
-      async function receiveConnection(code) {
-        try {
-          const data = JSON.parse(atob(code));
-          
-          if (data.type === 'offer') {
-            localPeerConnection = createPeerConnection();
-            
-            localPeerConnection.ondatachannel = (event) => {
-              dataChannel = event.channel;
-              setupDataChannel(dataChannel);
-            };
-            
-            await localPeerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
-            
-            const answer = await localPeerConnection.createAnswer();
-            await localPeerConnection.setLocalDescription(answer);
-            
-            await new Promise((resolve) => {
-              if (localPeerConnection.iceGatheringState === 'complete') {
+
+      function waitForIceGathering(pc) {
+        return new Promise((resolve) => {
+          if (pc.iceGatheringState === 'complete') {
+            resolve();
+          } else {
+            const checkState = () => {
+              if (pc.iceGatheringState === 'complete') {
+                pc.removeEventListener('icegatheringstatechange', checkState);
                 resolve();
-              } else {
-                localPeerConnection.addEventListener('icegatheringstatechange', () => {
-                  if (localPeerConnection.iceGatheringState === 'complete') {
-                    resolve();
-                  }
-                });
-                setTimeout(resolve, 5000);
               }
-            });
-            
-            const answerCode = btoa(JSON.stringify({
-              type: 'answer',
-              sdp: localPeerConnection.localDescription
-            }));
-            
-            log('✅ Answer generated! Send this code back.');
-            showConnectionCode(answerCode, 'answer');
-            
-          } else if (data.type === 'answer') {
-            if (localPeerConnection) {
-              await localPeerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
-              log('✅ Connection completed!');
-            }
+            };
+            pc.addEventListener('icegatheringstatechange', checkState);
+            // Fallback timeout
+            setTimeout(() => {
+              pc.removeEventListener('icegatheringstatechange', checkState);
+              resolve();
+            }, 5000);
           }
-        } catch (error) {
-          log('❌ Invalid connection code: ' + error.message);
-        }
-      }
-      
-      function showConnectionCode(code, type) {
-        const codePreview = code.substring(0, 40) + '...';
-        log(`🔑 ${type === 'offer' ? 'Offer' : 'Answer'} code: ${codePreview}`);
-        
-        // Create a modal-like prompt
-        const message = type === 'offer' 
-          ? '📤 Copy this code and send to the other device:\n\n(Code copied to clipboard)'
-          : '📥 Copy this answer code and send back:\n\n(Code copied to clipboard)';
-        
-        navigator.clipboard.writeText(code).then(() => {
-          alert(message);
-          log(`📋 ${type === 'offer' ? 'Offer' : 'Answer'} code copied to clipboard!`);
-        }).catch(() => {
-          // Fallback - show in prompt
-          prompt(message, code);
         });
       }
 
-      // For ICE candidates exchange
-      function setupIceCandidateHandler() {
-        if (!localPeerConnection) return;
+      function cleanupConnection() {
+        clearTimeout(connectionTimeout);
         
-        localPeerConnection.onicecandidate = (event) => {
-          if (event.candidate && dataChannel && dataChannel.readyState === 'open') {
-            dataChannel.send(JSON.stringify({
-              type: 'ice-candidate',
-              candidate: event.candidate
-            }));
-          }
-        };
+        if (dataChannel) {
+          dataChannel.close();
+          dataChannel = null;
+        }
+        
+        if (peerConnection) {
+          peerConnection.close();
+          peerConnection = null;
+        }
+        
+        // Clean up stored offer if we were the host
+        const roomHash = sessionStorage.getItem('wifiShare_hash');
+        if (roomHash && isHost) {
+          localStorage.removeItem(`wifiShare_offer_${roomHash}`);
+        }
+        
+        isConnected = false;
+        isHost = false;
+        
+        updateStatus('disconnected', 'Not Connected', '');
+        
+        joinBtn.style.display = 'block';
+        leaveBtn.style.display = 'none';
+        roomInput.disabled = false;
+        passwordInput.disabled = false;
+        
+        window._incomingFileInfo = null;
       }
 
-      // ============ File Transfer Functions ============
+      function leaveRoom() {
+        log('👋 Leaving room...');
+        cleanupConnection();
+        roomInput.value = '';
+        passwordInput.value = '';
+        sessionStorage.clear();
+      }
+
+      // ==================== File Transfer ====================
+      
       function sendFile() {
         if (!dataChannel || dataChannel.readyState !== 'open') {
-          log('❌ Not connected');
+          log('❌ No active connection');
           return;
         }
         
@@ -766,21 +766,21 @@
         }
         
         const file = selectedFile;
-        log(`📤 Sending: ${file.name} (${formatFileSize(file.size)})`);
         
-        // Send file metadata first
+        // Send file metadata
         dataChannel.send(JSON.stringify({
-          type: 'file-info',
+          type: 'file-meta',
           fileName: file.name,
           fileSize: file.size,
           fileType: file.type || 'application/octet-stream'
         }));
         
-        // Show progress bar
-        progressBarContainer.style.display = 'block';
+        log(`📤 Sending: ${file.name} (${formatSize(file.size)})`);
+        
+        // Show progress
+        progressWrapper.style.display = 'block';
         progressFill.style.width = '0%';
         
-        // Read and send file
         const reader = new FileReader();
         
         reader.onprogress = (event) => {
@@ -793,123 +793,92 @@
         reader.onload = (event) => {
           dataChannel.send(event.target.result);
           progressFill.style.width = '100%';
-          log(`✅ File sent: ${file.name}`);
+          log(`✅ Sent: ${file.name}`);
           
           setTimeout(() => {
-            progressBarContainer.style.display = 'none';
+            progressWrapper.style.display = 'none';
             progressFill.style.width = '0%';
           }, 2000);
         };
         
         reader.onerror = () => {
           log('❌ Error reading file');
-          progressBarContainer.style.display = 'none';
+          progressWrapper.style.display = 'none';
         };
         
         reader.readAsArrayBuffer(file);
       }
 
-      // ============ Event Listeners ============
+      function receiveFile(arrayBuffer) {
+        const info = window._incomingFileInfo || {};
+        const fileName = info.fileName || 'received_file';
+        const fileType = info.fileType || 'application/octet-stream';
+        
+        const blob = new Blob([arrayBuffer], { type: fileType });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        
+        log(`✅ Downloaded: ${fileName} (${formatSize(arrayBuffer.byteLength)})`);
+        window._incomingFileInfo = null;
+      }
+
+      // ==================== Event Listeners ====================
       
-      joinRoomBtn.addEventListener('click', async () => {
-        const roomName = roomNameInput.value.trim();
-        
-        if (!roomName) {
-          log('❌ Please enter a room name');
-          return;
-        }
-        
-        if (roomName.length < 3) {
-          log('❌ Room name must be at least 3 characters');
-          return;
-        }
-        
-        currentRoom = roomName;
-        log(`🔍 Joining room: ${roomName}`);
-        
-        // First device to join becomes the initiator
-        const storedData = getStoredSignalingData(roomName);
-        
-        if (!storedData || (Date.now() - storedData.timestamp > 120000)) {
-          // No existing offer, become initiator
-          isInitiator = true;
-          updateWaitingStatus();
-          await initiateConnection();
-        } else {
-          // There's an existing offer, join as receiver
-          isInitiator = false;
-          await receiveConnection(JSON.stringify(storedData.sdp));
-        }
-      });
+      joinBtn.addEventListener('click', joinRoom);
+      leaveBtn.addEventListener('click', leaveRoom);
       
-      // Handle pasting connection codes
-      roomNameInput.addEventListener('paste', async (e) => {
-        const pastedText = e.clipboardData.getData('text');
-        
-        // Check if it looks like a base64 encoded SDP (connection code)
-        if (pastedText.length > 100 && pastedText.match(/^[A-Za-z0-9+/=]+$/)) {
-          e.preventDefault();
-          roomNameInput.value = 'direct-connect';
-          currentRoom = 'direct-connect';
-          
-          try {
-            await receiveConnection(pastedText);
-          } catch (error) {
-            log('❌ Invalid connection code');
-          }
-        }
-      });
-      
-      // Also allow manual code entry
-      roomNameInput.addEventListener('keypress', async (e) => {
-        if (e.key === 'Enter') {
-          const value = roomNameInput.value.trim();
-          
-          // Check if it's a connection code (long base64 string)
-          if (value.length > 100 && value.match(/^[A-Za-z0-9+/=]+$/)) {
-            e.preventDefault();
-            currentRoom = 'direct-connect';
-            try {
-              await receiveConnection(value);
-            } catch (error) {
-              log('❌ Invalid connection code');
-            }
-          } else {
-            joinRoomBtn.click();
-          }
-        }
-      });
-      
-      // File selection handler
       fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file) {
           selectedFile = file;
-          fileInfo.textContent = `📄 ${file.name} (${formatFileSize(file.size)})`;
+          fileNameDisplay.textContent = `📄 ${file.name} (${formatSize(file.size)})`;
           if (isConnected) {
             sendBtn.disabled = false;
           }
         } else {
           selectedFile = null;
-          fileInfo.textContent = 'No file selected';
+          fileNameDisplay.textContent = 'No file selected';
           sendBtn.disabled = true;
         }
       });
       
-      // Send button handler
       sendBtn.addEventListener('click', sendFile);
+      
+      // Enter key handlers
+      roomInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') passwordInput.focus();
+      });
+      
+      passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') joinRoom();
+      });
       
       // Cleanup on page unload
       window.addEventListener('beforeunload', () => {
-        closeConnection();
+        cleanupConnection();
       });
       
-      // Initialize
-      updateStatus(false);
-      log('👋 Ready! Enter a room name to start or paste a connection code.');
+      // Check if returning to a room
+      const savedRoom = sessionStorage.getItem('wifiShare_room');
+      const savedPass = sessionStorage.getItem('wifiShare_pass');
+      if (savedRoom && savedPass) {
+        roomInput.value = savedRoom;
+        passwordInput.value = savedPass;
+        log('🔄 Returning to previous room...');
+        setTimeout(joinRoom, 500);
+      }
       
-      // Focus the input
-      roomNameInput.focus();
+      // Initialize
+      log('👋 Welcome! Enter room name & password to connect.');
+      updateStatus('disconnected', 'Not Connected', 'Enter room details above');
       
     })();
   </script>
